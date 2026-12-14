@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
@@ -35,6 +35,14 @@ export default defineConfig({
   markdown: { processor: unified() },
   security: {
     checkOrigin: false,
+  },
+  // Server secrets are read from the runtime environment, not inlined at build.
+  env: {
+    schema: {
+      SLACK_CLIENT_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      SLACK_CLIENT_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+      NETLIFY_WEBHOOK_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
   },
   vite: {
     server: {

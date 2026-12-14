@@ -1,10 +1,11 @@
 import type { APIRoute } from 'astro';
+import { SLACK_CLIENT_ID } from 'astro:env/server';
 import { randomBytes } from 'node:crypto';
 
 export const prerender = false;
 
 export const GET: APIRoute = ({ cookies, redirect, url }) => {
-  const clientId = import.meta.env.SLACK_CLIENT_ID;
+  const clientId = SLACK_CLIENT_ID;
   const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? url.origin;
 
   if (!clientId) {

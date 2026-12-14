@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { SLACK_CLIENT_ID, SLACK_CLIENT_SECRET } from 'astro:env/server';
 import { timingSafeEqual } from 'node:crypto';
 import { saveInstall } from '../../../../lib/slack/blobs';
 
@@ -45,8 +46,8 @@ export const GET: APIRoute = async ({ cookies, url }) => {
     return new Response('Missing code', { status: 400 });
   }
 
-  const clientId = import.meta.env.SLACK_CLIENT_ID;
-  const clientSecret = import.meta.env.SLACK_CLIENT_SECRET;
+  const clientId = SLACK_CLIENT_ID;
+  const clientSecret = SLACK_CLIENT_SECRET;
   const siteUrl = (import.meta.env.PUBLIC_SITE_URL ?? url.origin).replace(/\/$/, '');
 
   if (!clientId || !clientSecret) {

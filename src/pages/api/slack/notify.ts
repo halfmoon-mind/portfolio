@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { NETLIFY_WEBHOOK_SECRET } from 'astro:env/server';
 import { timingSafeEqual } from 'node:crypto';
 import {
   listInstalls,
@@ -56,7 +57,7 @@ async function postToSlack(
 
 export const POST: APIRoute = async ({ url }) => {
   const provided = url.searchParams.get('token') ?? '';
-  const expected = import.meta.env.NETLIFY_WEBHOOK_SECRET ?? '';
+  const expected = NETLIFY_WEBHOOK_SECRET ?? '';
   if (!expected || !safeEqual(provided, expected)) {
     return new Response('Unauthorized', { status: 401 });
   }
