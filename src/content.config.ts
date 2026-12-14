@@ -1,5 +1,6 @@
 import { glob } from 'astro/loaders';
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 
 const blog = defineCollection({
   // Load Markdown and MDX files in the `src/content/blog/` directory.
@@ -65,7 +66,7 @@ const clips = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    sourceUrl: z.string().url().refine((u) => /^https?:\/\//.test(u), "sourceUrl must be http(s)"),
+    sourceUrl: z.url().refine((u) => /^https?:\/\//.test(u), "sourceUrl must be http(s)"),
     sourceTitle: z.string().optional(),
     quote: z.string().optional(),
     tags: z.array(z.string()).optional(),

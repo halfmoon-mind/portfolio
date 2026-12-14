@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 
 import netlify from '@astrojs/netlify';
@@ -26,6 +27,12 @@ export default defineConfig({
   // Inline the (small) global CSS into each page's HTML so the first paint
   // doesn't wait on a separate render-blocking stylesheet request.
   build: { inlineStylesheets: 'always' },
+  // Astro 7 defaults to 'jsx' whitespace stripping, which glues inline
+  // elements together; keep the pre-v7 HTML whitespace behavior.
+  compressHTML: true,
+  // Astro 7 defaults to the Sätteri Markdown processor, which renders smart
+  // quotes next to Korean text differently; keep the remark pipeline.
+  markdown: { processor: unified() },
   security: {
     checkOrigin: false,
   },
